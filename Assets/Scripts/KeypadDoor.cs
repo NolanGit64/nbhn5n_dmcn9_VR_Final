@@ -1,9 +1,10 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class KeypadDoor : MonoBehaviour
 {
-    [SerializeField] private Text codeInput;
+    [SerializeField] private TMP_Text codeInput;
     [SerializeField] private string correctCode = "1234";
     [SerializeField] private float openHeight = 2f;
     [SerializeField] private float openSpeed = 1f;
