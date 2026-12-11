@@ -8744,6 +8744,7 @@ GameObject:
   - component: {fileID: 646878140}
   - component: {fileID: 646878141}
   - component: {fileID: 646878142}
+  - component: {fileID: 646878143}
   m_Layer: 0
   m_Name: USBSocket
   m_TagString: Untagged
@@ -8835,6 +8836,25 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.075
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &646878143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 646878139}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d6ff0ab1c4764419173c419d80ce7a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UsbDetector
+  requiredTag: USB-G
+  OnEnter:
+    m_PersistentCalls:
+      m_Calls: []
+  OnExit:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &647593982
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -24200,9 +24220,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: -927199367670048503, guid: 7cae167e6c922de40938c7beea74be68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1872419555}
-    - targetCorrespondingSourceObject: {fileID: -927199367670048503, guid: 7cae167e6c922de40938c7beea74be68, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1872419554}
   m_SourcePrefab: {fileID: 100100000, guid: 7cae167e6c922de40938c7beea74be68, type: 3}
 --- !u!4 &1872419552 stripped
 Transform:
@@ -24214,25 +24231,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: -927199367670048503, guid: 7cae167e6c922de40938c7beea74be68, type: 3}
   m_PrefabInstance: {fileID: 1872419551}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1872419554
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1872419553}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 97d6ff0ab1c4764419173c419d80ce7a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UsbDetector
-  requiredTag: USB-G
-  OnEnter:
-    m_PersistentCalls:
-      m_Calls: []
-  OnExit:
-    m_PersistentCalls:
-      m_Calls: []
 --- !u!65 &1872419555
 BoxCollider:
   m_ObjectHideFlags: 0

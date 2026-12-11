@@ -1,11 +1,7 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-/// <summary>
-/// Calls functionality when a trigger occurs
-/// </summary>
 public class UsbDetector : MonoBehaviour
 {
     public string requiredTag = string.Empty;
@@ -18,15 +14,27 @@ public class UsbDetector : MonoBehaviour
     // When the object exits a collision
     public TriggerEvent OnExit = new TriggerEvent();
 
+    private int usbCollidersInside = 0;
+
     private void OnTriggerEnter(Collider other)
     {
-        if (CanTrigger(other.gameObject))
+        if (!CanTrigger(other.gameObject))
+            return;
+
+        usbCollidersInside++;
+
+        if (usbCollidersInside == 1)
             OnEnter?.Invoke(other);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        if (CanTrigger(other.gameObject))
+        if (!CanTrigger(other.gameObject))
+            return;
+
+        usbCollidersInside--;
+
+        if (usbCollidersInside == 0)
             OnExit?.Invoke(other);
     }
 
