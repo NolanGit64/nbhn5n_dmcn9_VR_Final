@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 using TMPro;
+using UnityEngine.UI;
 
 public class UsbProgressBar : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class UsbProgressBar : MonoBehaviour
     [SerializeField] private TeleportationProvider teleportationProvider;
     [SerializeField] private Vector3 teleportPosition;
     [SerializeField] private float teleportDelay = 2f;
+    [SerializeField] private TMP_Text EscapePodText;
+    [SerializeField] private Image EscapePodTextBG;
 
     private HashSet<string> detectedTags = new HashSet<string>();
 
@@ -33,6 +36,8 @@ public class UsbProgressBar : MonoBehaviour
 
         if (detectedTags.Count == requiredTags.Count)
         {
+            EscapePodText.text = "Escape Pod: Available";
+            EscapePodTextBG.color = Color.cyan;
             Invoke(nameof(Teleport), teleportDelay);
         }
     }
